@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eren Kamil Göksel · Yazılım Geliştirici</title>
+  <meta name="description" content="Sağlık bilişimi odaklı yazılım geliştirici. Hastane yazılımı simülasyonları, mobil uygulamalar ve backend projeleri.">
+  <meta property="og:title" content="Eren Kamil Göksel · Yazılım Geliştirici">
+  <meta property="og:description" content="HBYS, LBYS, HL7/ASTM entegrasyonu, mobil uygulamalar ve yük testli backend projeleri.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090d16'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-6h8' fill='none' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <canvas id="arkaplan" aria-hidden="true"></canvas>
+  <div class="izgara" aria-hidden="true"></div>
+  <div class="isik" aria-hidden="true"></div>
+
+  <header class="ust">
+    <a class="logo" href="#giris" aria-label="Başa dön">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 17h6l3-7 4 13 3-6h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>EKG<span class="soluk">.dev</span></span>
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#yetenekler">Yetenekler</a>
+      <a href="#deneyim">Deneyim</a>
+      <a href="#iletisim" class="nav-cta">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- GİRİŞ -->
+    <section id="giris" class="giris">
+      <div class="giris-sol">
+        <p class="rozet-durum"><span class="nabiz"></span> Yeni fırsatlara açık · <span data-konum></span></p>
+        <h1><span data-ad></span></h1>
+        <p class="unvan" data-unvan></p>
+        <p class="ozet" data-ozet></p>
+        <div class="dugmeler">
+          <a class="dugme ana" href="#projeler">Projeleri gör
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="dugme" data-github target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="dugme" data-linkedin target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <dl class="sayaclar" id="sayaclar"></dl>
+      </div>
+
+      <div class="giris-sag">
+        <div class="terminal" role="img" aria-label="Projelerdeki sistemlerden canlı log akışı animasyonu">
+          <div class="terminal-ust">
+            <span class="nokta k"></span><span class="nokta s"></span><span class="nokta y"></span>
+            <span class="terminal-ad">canlı sistem günlüğü</span>
+            <span class="canli"><span class="nabiz"></span>CANLI</span>
+          </div>
+          <div class="terminal-govde" id="log"></div>
+          <svg class="ekg-mini" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+            <path id="ekgYol" d="M0 30 H120 L135 30 L145 12 L155 48 L168 4 L180 56 L190 30 H260 L272 22 L284 30 H400" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <a class="asagi" href="#projeler" aria-label="Projelere in"><span></span></a>
+    </section>
+
+    <!-- HAKKIMDA -->
+    <section id="hakkimda" class="bolum">
+      <div class="bolum-bas belir">
+        <p class="ust-etiket">// 01 · hakkımda</p>
+        <h2>Kodun arkasındaki kişi</h2>
+      </div>
+      <div class="hakkimda">
+        <div class="profil-kart belir">
+          <div class="profil-ust">
+            <div class="monogram" aria-hidden="true"><span>EKG</span></div>
+            <div>
+              <p class="profil-ad" data-ad></p>
+              <p class="profil-alt"><span class="nabiz"></span><span data-durum></span></p>
+            </div>
+          </div>
+          <div class="kod-kart" role="img" aria-label="Profil bilgileri">
+            <div class="kod-bar"><i></i><i></i><i></i><span>eren.json</span></div>
+            <pre id="profilKod"></pre>
+          </div>
+        </div>
+        <div class="hakkimda-metin belir" id="hakkimdaMetin"></div>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="projeler" class="bolum">
+      <div class="bolum-bas belir">
+        <p class="ust-etiket">// 02 · projeler</p>
+        <h2>Çalışan, test edilmiş, uçtan uca</h2>
+        <p class="bolum-ozet">Her projede veritabanından arayüze kadar her katmanı kendim yazdım. Hepsinin bir problemi, bir ölçümü ve bir demo senaryosu var.</p>
+      </div>
+
+      <article class="vitrin belir" id="hastane">
+        <div class="vitrin-bas">
+          <div>
+            <p class="ust-etiket vurgu">Sağlık bilişimi · 6 modül</p>
+            <h3 data-h="baslik"></h3>
+            <p class="soluk" data-h="aciklama"></p>
+          </div>
+          <a class="dugme kucuk" data-h-repo target="_blank" rel="noopener">Kaynak kod
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="sekmeler" role="tablist" aria-label="Hastane modülleri" id="sekmeler"></div>
+        <div class="modul" id="modul" role="tabpanel"></div>
+        <div class="etiketler ortak" id="ortakTeknoloji"></div>
+      </article>
+
+      <div class="projeler" id="projeListesi"></div>
+
+      <div class="yakinda belir">
+        <span class="arti">+</span>
+        <div>
+          <strong>Sıradaki proje yolda</strong>
+          <p class="soluk">Yeni projeler bitince buraya ekleniyor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- YETENEKLER -->
+    <section id="yetenekler" class="bolum">
+      <div class="bolum-bas belir">
+        <p class="ust-etiket">// 03 · yetenekler</p>
+        <h2>Projelerde gerçekten kullandıklarım</h2>
+      </div>
+      <div class="yetenek-izgara" id="yetenekIzgara"></div>
+    </section>
+
+    <!-- DENEYİM -->
+    <section id="deneyim" class="bolum">
+      <div class="bolum-bas belir">
+        <p class="ust-etiket">// 04 · deneyim ve eğitim</p>
+        <h2>Yol haritası</h2>
+      </div>
+      <ol class="zaman" id="zaman"><span class="zaman-dolgu" aria-hidden="true"></span></ol>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="bolum iletisim belir">
+      <p class="ust-etiket">// 05 · iletişim</p>
+      <h2>Birlikte bir şey inşa edelim</h2>
+      <p class="bolum-ozet">İş, staj ya da proje fikri için yazabilirsin. Genelde aynı gün dönüyorum.</p>
+      <div class="dugmeler orta">
+        <button class="dugme ana" id="epostaKopyala" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span data-eposta></span>
+        </button>
+        <a class="dugme" data-github target="_blank" rel="noopener">GitHub</a>
+        <a class="dugme" data-linkedin target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <span>© <span id="yil"></span> <span data-ad></span></span>
+    <span class="soluk mono">HTML · CSS · JS · çerçevesiz</span>
+  </footer>
+
+  <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+  <div class="isikkutu" id="isikkutu" hidden><img alt=""></div>
+
+  <script src="assets/js/veri.js"></script>
+  <script src="assets/js/arkaplan.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
