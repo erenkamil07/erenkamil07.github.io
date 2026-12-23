@@ -162,17 +162,17 @@
         </div>
       </div>`;
     } else if (p.gorsel?.resim) {
-      gorsel = `<img src="${p.gorsel.resim}" alt="${kacis(p.ad)}" style="position:relative;z-index:1;max-height:260px;border-radius:12px" loading="lazy">`;
+      gorsel = `<img data-buyut="${p.gorsel.resim}" src="${p.gorsel.resim}" alt="${kacis(p.gorsel.aciklama || p.ad)}" style="position:relative;z-index:1;max-height:260px;border-radius:12px;cursor:zoom-in" loading="lazy">`;
     }
     const linkler = (p.linkler || []).map((l) => `<a class="dugme kucuk" href="${l.url}" target="_blank" rel="noopener">${kacis(l.ad)} →</a>`).join('');
-    return `<article class="proje belir" style="--vurgu:${p.vurgu || 'var(--cyan)'};--parla:${p.vurgu || 'rgba(34,211,238,.75)'};transition-delay:${i * 90}ms">
+    return `<article class="proje belir${p.genis ? ' genis' : ''}" style="--vurgu:${p.vurgu || 'var(--cyan)'};--parla:${p.vurgu || 'rgba(34,211,238,.75)'};transition-delay:${i * 90}ms">
       <div class="proje-gorsel">${gorsel}</div>
       <p class="proje-tur">${kacis(p.tur)}</p>
       <h3>${kacis(p.ad)}</h3>
       <p>${kacis(p.ozet)}</p>
       <ul>${p.maddeler.map((x) => `<li>${kacis(x)}</li>`).join('')}</ul>
       <div class="etiketler">${p.etiketler.map((t) => `<span class="etiket">${kacis(t)}</span>`).join('')}</div>
-      <div class="proje-alt">${linkler || ''}${p.not ? `<span class="kilit"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 11V8a6 6 0 0112 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>${kacis(p.not)}</span>` : ''}</div>
+      ${p.dipnot ? `<p class="soluk dipnot">${kacis(p.dipnot)}</p>` : ''}<div class="proje-alt">${linkler || ''}${p.not ? `<span class="kilit"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 11V8a6 6 0 0112 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>${kacis(p.not)}</span>` : ''}</div>
     </article>`;
   }).join('');
 

@@ -2,6 +2,7 @@
  * Sitenin bütün içeriği bu dosyada. HTML'e dokunmadan:
  *  - Kişisel bilgileri KISI içinde değiştir.
  *  - Yeni proje eklemek için PROJELER dizisinin sonuna bir blok kopyalayıp düzenle.
+ *    genis: true olan proje iki sütunu kaplar.
  *    gorsel.tur: 'telefon' (dikey ekran görüntüleri döner), 'qr' (canlı QR animasyonu), 'resim' (tek görsel).
  */
 
@@ -40,7 +41,7 @@ window.HAKKIMDA = {
 
 // Giriş bölümündeki sayaçlar
 window.SAYACLAR = [
-  { deger: 8, son: '', etiket: 'uçtan uca proje' },
+  { deger: 9, son: '', etiket: 'uçtan uca proje' },
   { deger: 277, son: '+', etiket: 'otomatik test (hastane serisi)' },
   { deger: 15, son: ' sn', etiket: 'QR bilet yenileme aralığı' },
   { deger: 5000, son: '+', etiket: 'kişilik kapı yük testi' },
@@ -150,6 +151,25 @@ window.HASTANE = {
 
 // Diğer projeler: yeni proje eklemek için bir blok kopyalayıp sona yapıştır
 window.PROJELER = [
+  {
+    ad: 'TriyajAğı',
+    tur: 'Sağlık bilişimi · Web uygulaması · Simülasyon',
+    genis: true,
+    ozet:
+      'Afet triyajı ve hastane sevk ağı. Sahadaki telefon yaralının aciliyetini internet olmadan belirler, hastane boş yerini bildirir, komuta merkezi yaralıyı ona göre yönlendirir.',
+    maddeler: [
+      'Yetişkinde START, 1-8 yaşta JumpSTART karar motoru; telefonda çevrimdışı çalışır',
+      'Silinmeyen olay defteri (CRDT): iki telefonun kaydı çakışmadan birleşir, bağlantı yoksa hareketli QR ile aktarılır',
+      '500 sanal depremde dört sevk yöntemi: en yakın hastane ağır yaralıların %65’ini, yeri olan en yakın hastane %94’ünü, TriyajAğı önerisi %92’sini 60 dakikada yetiştirdi',
+      'Yetişkin hastanesine giden çocuk oranı: yeri olan en yakına göndermekte %77, TriyajAğı önerisinde %39',
+      '82 otomatik test',
+    ],
+    etiketler: ['React 19', 'TypeScript', '.NET 10', 'SQLite', 'CRDT', 'PWA', 'Vitest', 'xUnit'],
+    vurgu: '#ff5a5f',
+    gorsel: { tur: 'resim', resim: 'assets/img/triyajagi.jpg', aciklama: 'TriyajAğı komuta merkezi: deprem tatbikatında yaralılar ve hastane seçenekleri' },
+    linkler: [{ ad: 'Kaynak kod', url: 'https://github.com/erenkamil07/HastaneProjeleri/tree/main/TriyajAgi' }],
+    dipnot: 'Eğitim ve simülasyon projesidir, gerçek olayda kullanılamaz. Kent, hastaneler ve yaralılar kurgusaldır.',
+  },
   {
     ad: 'Etkin',
     tur: 'Mobil uygulama · Backend',
