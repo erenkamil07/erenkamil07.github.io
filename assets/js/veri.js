@@ -2,7 +2,7 @@
  * Sitenin bütün içeriği bu dosyada. HTML'e dokunmadan:
  *  - Kişisel bilgileri KISI içinde değiştir.
  *  - Yeni proje eklemek için PROJELER dizisinin sonuna bir blok kopyalayıp düzenle.
- *    genis: true olan proje iki sütunu kaplar.
+ *    genis: true olan proje iki sütunu kaplar, ters: true ise görseli sağda durur.
  *    gorsel.tur: 'telefon' (dikey ekran görüntüleri döner), 'qr' (canlı QR animasyonu), 'resim' (tek görsel).
  */
 
@@ -41,7 +41,7 @@ window.HAKKIMDA = {
 
 // Giriş bölümündeki sayaçlar
 window.SAYACLAR = [
-  { deger: 9, son: '', etiket: 'uçtan uca proje' },
+  { deger: 10, son: '', etiket: 'uçtan uca proje' },
   { deger: 277, son: '+', etiket: 'otomatik test (hastane serisi)' },
   { deger: 15, son: ' sn', etiket: 'QR bilet yenileme aralığı' },
   { deger: 5000, son: '+', etiket: 'kişilik kapı yük testi' },
@@ -169,6 +169,26 @@ window.PROJELER = [
     gorsel: { tur: 'resim', resim: 'assets/img/triyajagi.jpg', aciklama: 'TriyajAğı komuta merkezi: deprem tatbikatında yaralılar ve hastane seçenekleri' },
     linkler: [{ ad: 'Kaynak kod', url: 'https://github.com/erenkamil07/HastaneProjeleri/tree/main/TriyajAgi' }],
     dipnot: 'Eğitim ve simülasyon projesidir, gerçek olayda kullanılamaz. Kent, hastaneler ve yaralılar kurgusaldır.',
+  },
+  {
+    ad: 'DozKalkan',
+    tur: 'Sağlık bilişimi · Web uygulaması · Simülasyon',
+    genis: true,
+    ters: true,
+    ozet:
+      'Yatak başında ilaç hatasını kayda geçmeden durduran kapalı döngü ilaç uygulama sistemi. Hemşire telefonun kamerasıyla hasta bilekliğini ve ilaç kutusunu okutur; uygulama hasta, ilaç, doz, yol ve zamanı kontrol eder.',
+    maddeler: [
+      'Alerji, miadı geçmiş ya da geri çağrılmış lot, yanlış yol: engel ekranı çıkar, "devam" düğmesi yoktur',
+      'Yüksek riskli ilaçta ikinci hemşirenin 30 saniyede bir değişen, HMAC imzalı QR onayı gerekir',
+      'Bağlantı koparsa kayıt telefonda bekler; aynı doz iki kez verildiyse ikinci kayıt karantinaya düşer',
+      'Hekim order’ı değiştirirse açık kontrol ekranı birkaç saniye içinde kilitlenir',
+      'SHA-256 zincirli kayıt, 93 otomatik test',
+    ],
+    etiketler: ['.NET 10', 'EF Core', 'SQL Server', 'React 19', 'TypeScript', 'IndexedDB', 'GS1 DataMatrix', 'HMAC'],
+    vurgu: '#38bdf8',
+    gorsel: { tur: 'telefon', resimler: ['assets/img/dozkalkan-1.jpg', 'assets/img/dozkalkan-2.jpg'] },
+    linkler: [{ ad: 'Kaynak kod', url: 'https://github.com/erenkamil07/HastaneProjeleri/tree/main/DozKalkan' }],
+    dipnot: 'Simülasyon projesidir. Hastalar, ilaçlar ve karekodlar sentetiktir; HBYS’ye ya da İTS’ye bağlanmaz.',
   },
   {
     ad: 'Etkin',

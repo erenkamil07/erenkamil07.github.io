@@ -147,7 +147,7 @@
     if (p.gorsel?.tur === 'telefon') {
       const r = p.gorsel.resimler;
       gorsel = `<div class="telefon-gorsel">
-        <div class="telefon"><div class="telefon-ekran" data-dondur>${r.map((s, j) => `<img src="${s}" alt="${kacis(p.ad)} ekranı ${j + 1}" class="${j === 0 ? 'gorunur' : ''}" loading="lazy">`).join('')}</div></div>
+        <div class="telefon"><div class="telefon-ekran" data-dondur>${(p.genis ? r.slice(0, -1) : r).map((s, j) => `<img src="${s}" alt="${kacis(p.ad)} ekranı ${j + 1}" class="${j === 0 ? 'gorunur' : ''}" loading="lazy">`).join('')}</div></div>
         <div class="telefon ikinci"><div class="telefon-ekran"><img class="gorunur" src="${r[r.length - 1]}" alt="" loading="lazy"></div></div>
       </div>`;
     } else if (p.gorsel?.tur === 'qr') {
@@ -165,7 +165,7 @@
       gorsel = `<img data-buyut="${p.gorsel.resim}" src="${p.gorsel.resim}" alt="${kacis(p.gorsel.aciklama || p.ad)}" style="position:relative;z-index:1;max-height:260px;border-radius:12px;cursor:zoom-in" loading="lazy">`;
     }
     const linkler = (p.linkler || []).map((l) => `<a class="dugme kucuk" href="${l.url}" target="_blank" rel="noopener">${kacis(l.ad)} →</a>`).join('');
-    return `<article class="proje belir${p.genis ? ' genis' : ''}" style="--vurgu:${p.vurgu || 'var(--cyan)'};--parla:${p.vurgu || 'rgba(34,211,238,.75)'};transition-delay:${i * 90}ms">
+    return `<article class="proje belir${p.genis ? ' genis' : ''}${p.ters ? ' ters' : ''}" style="--vurgu:${p.vurgu || 'var(--cyan)'};--parla:${p.vurgu || 'rgba(34,211,238,.75)'};transition-delay:${i * 90}ms">
       <div class="proje-gorsel">${gorsel}</div>
       <p class="proje-tur">${kacis(p.tur)}</p>
       <h3>${kacis(p.ad)}</h3>

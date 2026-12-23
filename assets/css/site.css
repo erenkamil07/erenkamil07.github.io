@@ -213,6 +213,13 @@ h1 {
   .genis > * { grid-column: 2; }
   .genis > .proje-gorsel { grid-column: 1; grid-row: 1 / span 20; height: auto; margin: -28px 0 -28px -28px; padding: 28px; border-bottom: 0; border-right: 1px solid var(--kenar); }
   .genis > .proje-gorsel img { width: 100%; max-width: none !important; max-height: none !important; }
+  .proje.ters { grid-template-columns: 1fr 1.25fr; }
+  .ters > * { grid-column: 1; }
+  .ters > .proje-gorsel { grid-column: 2; margin: -28px -28px -28px 0; border-right: 0; border-left: 1px solid var(--kenar); }
+  .genis .telefon { width: 206px; height: 432px; margin-top: 0; }
+  .genis .telefon-gorsel { align-items: center; }
+  .genis .telefon-gorsel .telefon:first-child { margin-right: 224px; }
+  .genis .telefon.ikinci { left: calc(50% + 6px); opacity: 1; }
 }
 .genis > .proje-gorsel img { max-width: calc(100% - 32px); }
 .proje > .dipnot { font-size: 13px; margin: 16px 0 0; }
