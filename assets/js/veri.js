@@ -42,8 +42,8 @@ window.HAKKIMDA = {
 // Giriş bölümündeki sayaçlar
 window.SAYACLAR = [
   { deger: 10, son: '', etiket: 'uçtan uca proje' },
-  { deger: 277, son: '+', etiket: 'otomatik test (hastane serisi)' },
-  { deger: 15, son: ' sn', etiket: 'QR bilet yenileme aralığı' },
+  { deger: 12, son: '', etiket: 'birleşen açık kaynak düzeltmesi' },
+  { deger: 452, son: '+', etiket: 'otomatik test (sağlık projeleri)' },
   { deger: 5000, son: '+', etiket: 'kişilik kapı yük testi' },
 ];
 
@@ -226,6 +226,57 @@ window.PROJELER = [
     not: 'Kaynak kod özel depoda',
   },
 ];
+
+// Açık kaynak: yalnızca ana dala birleşen düzeltmeler. once/sonra, düzeltmeden önceki ve sonraki sonuç.
+window.ACIKKAYNAK = {
+  ozet:
+    'Hastane sistemlerinin mesajlaşmada, form doldurmada ve görüntülemede kullandığı kütüphanelere gönderdiğim düzeltmeler. Her satırda hatanın ürettiği yanlış sonuç ve düzeltmeden sonraki hali var.',
+  depolar: [
+    {
+      ad: 'nHapi', alan: 'HL7 v2 · .NET', repo: 'nHapiNET/nHapi',
+      duzeltmeler: [
+        { no: 993, konu: '20240315 yerine 2025 yazılınca eski ay ve gün', once: 'ay 3, gün 15', sonra: 'ay 0, gün 0' },
+        { no: 990, konu: 'Desteklenmeyen biçimde çıktı istemek', once: 'sessizce XML', sonra: 'hata verir' },
+      ],
+    },
+    {
+      ad: 'node-hl7v2', alan: 'HL7 v2 · TypeScript', repo: 'panates/node-hl7v2',
+      duzeltmeler: [
+        { no: 112, konu: '0.0000001 değerini mesaja yazmak', once: '1e-7', sonra: '0.0000001' },
+        { no: 114, konu: '31 Şubat tarihini okumak', once: '3 Mart', sonra: 'hata verir' },
+        { no: 115, konu: '00010101 tarihinin yılı', once: '1901', sonra: '0001' },
+      ],
+    },
+    {
+      ad: 'HL7-V2', alan: 'HL7 v2 · .NET', repo: 'Efferent-Health/HL7-V2',
+      duzeltmeler: [
+        { no: 63, konu: '-0330 saat dilimi', once: '-02:30', sonra: '-03:30' },
+        { no: 64, konu: 'Silme sonrası eklenen segmentin yeri', once: 'mesajın ortası', sonra: 'mesajın sonu' },
+        { no: 65, konu: 'Onay mesajına kopyalanan LAB\\F\\1', once: 'LAB|1', sonra: 'LAB\\F\\1' },
+      ],
+    },
+    {
+      ad: 'Firely .NET SDK', alan: 'FHIR · .NET', repo: 'FirelyTeam/firely-net-sdk',
+      duzeltmeler: [
+        { no: 3817, konu: 'Türkçe Windows’ta yazılan alan adı', once: 'multipleBirthİnteger', sonra: 'multipleBirthInteger' },
+      ],
+    },
+    {
+      ad: 'fhirformjs', alan: 'FHIR formları · TypeScript', repo: 'dermatologist/fhirformjs',
+      duzeltmeler: [
+        { no: 245, konu: 'Grup içindeki zorunlu soru', once: 'boş geçilebilir', sonra: 'zorunlu' },
+        { no: 246, konu: 'İki seçenek işaretlemek', once: '"cough,rash"', sonra: 'iki ayrı cevap' },
+      ],
+    },
+    {
+      ad: 'DicomBrowser', alan: 'DICOM · Python', repo: 'ericspod/DicomBrowser',
+      duzeltmeler: [
+        { no: 7, konu: 'Zip’ten açılan IM1.dcm', once: 'IM3 görüntüsü', sonra: 'IM1 görüntüsü' },
+      ],
+    },
+  ],
+  ek: { metin: 'Cornerstone3D ekibi de bir palet düzeltmesini 6.0 sürümüne alıp beni ortak yazar olarak ekledi.', ad: 'Yazışmayı gör', url: 'https://github.com/cornerstonejs/cornerstone3D/pull/3324' },
+};
 
 // Yetenekler: yüzde çubuğu yok, somut gruplar
 window.YETENEKLER = [

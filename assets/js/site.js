@@ -212,6 +212,22 @@
     }, 1000);
   });
 
+  // ---------- Açık kaynak ----------
+  const AK = window.ACIKKAYNAK;
+  $('#akOzet').textContent = AK.ozet;
+  $('#akListe').innerHTML = AK.depolar.map((d) => `<section class="ak-depo">
+    <header>
+      <h3><a href="https://github.com/${d.repo}" target="_blank" rel="noopener">${kacis(d.ad)}</a></h3>
+      <p>${kacis(d.alan)}</p>
+    </header>
+    <ul>${d.duzeltmeler.map((x) => `<li><a href="https://github.com/${d.repo}/pull/${x.no}" target="_blank" rel="noopener">
+      <span class="ak-konu">${kacis(x.konu)}</span>
+      <span class="ak-fark"><del><span class="gizli">Önce: </span>${kacis(x.once)}</del><ins><span class="gizli">Sonra: </span>${kacis(x.sonra)}</ins></span>
+      <span class="ak-no">#${x.no}</span>
+    </a></li>`).join('')}</ul>
+  </section>`).join('');
+  $('#akEk').innerHTML = `${kacis(AK.ek.metin)} <a href="${AK.ek.url}" target="_blank" rel="noopener">${kacis(AK.ek.ad)}</a>`;
+
   // ---------- Yetenekler ----------
   $('#yetenekIzgara').innerHTML = window.YETENEKLER.map((y, i) => `<div class="yetenek belir" style="transition-delay:${i * 70}ms">
     <h3>${kacis(y.grup)}</h3>
