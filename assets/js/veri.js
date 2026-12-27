@@ -41,9 +41,9 @@ window.HAKKIMDA = {
 
 // Giriş bölümündeki sayaçlar
 window.SAYACLAR = [
-  { deger: 10, son: '', etiket: 'uçtan uca proje' },
+  { deger: 11, son: '', etiket: 'uçtan uca proje' },
   { deger: 12, son: '', etiket: 'birleşen açık kaynak düzeltmesi' },
-  { deger: 452, son: '+', etiket: 'otomatik test (sağlık projeleri)' },
+  { deger: 513, son: '+', etiket: 'otomatik test (sağlık projeleri)' },
   { deger: 5000, son: '+', etiket: 'kişilik kapı yük testi' },
 ];
 
@@ -152,9 +152,29 @@ window.HASTANE = {
 // Diğer projeler: yeni proje eklemek için bir blok kopyalayıp sona yapıştır
 window.PROJELER = [
   {
+    ad: 'Hastane Kara Kutusu',
+    tur: 'Sağlık bilişimi · Web uygulaması · Simülasyon',
+    genis: true,
+    ozet:
+      'Hekim o kararı verdiğinde ekranında ne vardı? Dosya sonradan açılınca geç gelen sonuç baştan beri oradaymış gibi durur. Kara Kutu o dakikadaki HBYS ekranını yeniden kurar, bugünkü dosyayla yan yana koyar ve bilginin nerede beklediğini gösterir.',
+    maddeler: [
+      'Her kaydın iki zamanı var: dosyada yazan saat ve HBYS’ye gerçekten girdiği an',
+      'Düzeltme eskisinin üstüne yazılmaz, yeni sürüm olur; satırlar SQL ile de değiştirilemez',
+      'Laboratuvar cihazının saati geri kalmışsa ölçümün gerçek saati ayrıca hesaplanır',
+      'Hesabın tamamı tek saklı yordamda; bağımsız bir denetçi 60 rastgele olayda her kareyi karşılaştırır',
+      '61 otomatik test',
+    ],
+    etiketler: ['SQL Server', 'T-SQL', '.NET 10', 'Dapper', 'React 19', 'TypeScript', 'xUnit', 'Vitest'],
+    vurgu: '#86d19a',
+    gorsel: { tur: 'resim', resim: 'assets/img/karakutu.jpg', aciklama: 'Hastane Kara Kutusu: solda saat 14:05’te hekimin ekranı, sağda bugünkü dosya, altta zaman şeridi' },
+    linkler: [{ ad: 'Kaynak kod', url: 'https://github.com/erenkamil07/HastaneProjeleri/tree/main/KaraKutu' }],
+    dipnot: 'Simülasyon projesidir, olaylar ve hastalar kurgudur. Bir şeyin ekranda olması okunduğu anlamına gelmez.',
+  },
+  {
     ad: 'TriyajAğı',
     tur: 'Sağlık bilişimi · Web uygulaması · Simülasyon',
     genis: true,
+    ters: true,
     ozet:
       'Afet triyajı ve hastane sevk ağı. Sahadaki telefon yaralının aciliyetini internet olmadan belirler, hastane boş yerini bildirir, komuta merkezi yaralıyı ona göre yönlendirir.',
     maddeler: [
@@ -174,7 +194,6 @@ window.PROJELER = [
     ad: 'DozKalkan',
     tur: 'Sağlık bilişimi · Web uygulaması · Simülasyon',
     genis: true,
-    ters: true,
     ozet:
       'Yatak başında ilaç hatasını kayda geçmeden durduran kapalı döngü ilaç uygulama sistemi. Hemşire telefonun kamerasıyla hasta bilekliğini ve ilaç kutusunu okutur; uygulama hasta, ilaç, doz, yol ve zamanı kontrol eder.',
     maddeler: [
